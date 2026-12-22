@@ -6,5 +6,6 @@ font-size = 13
 # List themes: ghostty +list-themes
 theme = GitHub Dark Default
 
-# Install Ghostty's terminfo on SSH hosts, fall back to xterm-256color
-shell-integration-features = ssh-env,ssh-terminfo
+# SSH: always send TERM=xterm-256color. No ssh-terminfo: it only installs xterm-ghostty
+# for the login user, so it breaks after sudo/su, on rebuilt hosts and on appliances
+shell-integration-features = ssh-env,no-ssh-terminfo,sudo
